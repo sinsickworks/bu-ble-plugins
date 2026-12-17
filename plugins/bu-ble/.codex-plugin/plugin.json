@@ -1,0 +1,38 @@
+{
+  "name": "bu-ble",
+  "version": "0.1.0",
+  "description": "Share one self-contained HTML page as a live bu-ble.com link that you approve in your own browser. Uses the bu-ble CLI on your PATH.",
+  "author": {
+    "name": "bu-ble",
+    "url": "https://bu-ble.com"
+  },
+  "homepage": "https://bu-ble.com",
+  "repository": "https://github.com/sinsickworks/bu-ble-plugins",
+  "keywords": [
+    "bu-ble",
+    "share",
+    "html",
+    "web-page",
+    "game"
+  ],
+  "skills": "./skills/",
+  "onboardingSkill": "./skills/share-web-app/SKILL.md",
+  "interface": {
+    "displayName": "bu-ble",
+    "shortDescription": "Share an HTML page as a live link",
+    "longDescription": "Share one self-contained HTML page, such as a small game or demo, as a live bu-ble.com link. You review the page and choose Open publicly in your own browser, and the link works while that tab stays open. Needs the bu-ble CLI on your PATH. Without it, the skill shows how to use Paste a page on bu-ble.com instead.",
+    "developerName": "bu-ble",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://bu-ble.com",
+    "defaultPrompt": [
+      "Use bu-ble to share ./index.html with my friends.",
+      "Use bu-ble to check whether ./game.html can be shared as one page."
+    ],
+    "composerIcon": "./skills/share-web-app/assets/logo.png",
+    "logo": "./skills/share-web-app/assets/logo.png"
+  }
+}

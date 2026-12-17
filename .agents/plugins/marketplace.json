@@ -1,0 +1,20 @@
+{
+  "name": "bu-ble-plugins",
+  "interface": {
+    "displayName": "bu-ble plugins"
+  },
+  "plugins": [
+    {
+      "name": "bu-ble",
+      "source": {
+        "source": "local",
+        "path": "./plugins/bu-ble"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

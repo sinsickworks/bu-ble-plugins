@@ -1,0 +1,9 @@
+dist/
+evals/results/
+node_modules/
+.env
+.env.*
+*.log
+*.tgz
+.DS_Store
+Thumbs.db

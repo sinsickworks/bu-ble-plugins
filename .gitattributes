@@ -1,0 +1,4 @@
+# The Codex skill validator reads frontmatter with LF only, and builds hash the files.
+* text=auto eol=lf
+# Images ship byte for byte: no line-ending conversion.
+*.png binary

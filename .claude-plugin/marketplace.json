@@ -1,0 +1,15 @@
+{
+  "name": "bu-ble-plugins",
+  "owner": {
+    "name": "bu-ble"
+  },
+  "description": "Share a single HTML page from your browser with bu-ble.",
+  "plugins": [
+    {
+      "name": "bu-ble",
+      "source": "./plugins/bu-ble",
+      "description": "Share one self-contained HTML page as a live bu-ble.com link that you approve in your own browser. Uses the bu-ble CLI on your PATH.",
+      "category": "productivity"
+    }
+  ]
+}

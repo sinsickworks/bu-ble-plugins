@@ -65,3 +65,7 @@ claude plugin install bu-ble@bu-ble-plugins --scope local
 To remove it, run `claude plugin uninstall bu-ble@bu-ble-plugins --scope local`, then `claude plugin marketplace remove bu-ble-plugins --scope local`.
 
 Codex, for one project: copy the `skills/share-web-app` folder into the project's `.agents/skills/` folder. Codex finds it when it runs in that project. Delete the copied folder to remove it.
+
+## License
+
+The plugin and skill use the [MIT License](LICENSE). Keep the included license when copying the skill. The hosted service is outside this license. No trademark rights to the bu-ble name or logo are granted.

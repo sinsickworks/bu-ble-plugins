@@ -43,7 +43,7 @@ test('a fresh copy of the source passes every check', () => {
 test('a Git marketplace with the wrong source path or unlisted files is rejected', () => {
     const repo = mkdtempSync(join(tmpdir(), 'bu-ble-plugin-checkout-'));
     fixtures.push(repo);
-    for (const entry of ['.agents', '.claude-plugin', 'plugins']) {
+    for (const entry of ['.agents', '.claude-plugin', 'plugins', 'LICENSE']) {
         cpSync(join(REPOSITORY, entry), join(repo, entry), { recursive: true });
     }
     assert.deepEqual(checkRepository(repo), []);
@@ -200,6 +200,11 @@ describe('manifests', () => {
 });
 
 describe('installable payload', () => {
+    test('the plugin and standalone skill must keep matching MIT notices', () => {
+        has(checkPayload(fixture((root) => rmSync(join(root, 'LICENSE')))), /LICENSE is listed in SHARED_PAYLOAD but missing/);
+        has(checkPayload(fixture((root) => writeFileSync(join(root, SKILL_DIR, 'LICENSE'), 'MIT'))), /standalone skill LICENSE must match/);
+        has(checkSkill(fixture((root) => edit(root, skill, (text) => text.replace('license: MIT', 'license: UNLICENSED')))), /declare the MIT license/);
+    });
     test('local paths, emails and monorepo paths never ship', () => {
         const problems = checkPayload(fixture(addToSkill('Built from C:\\Users\\me\\bu-ble by dev@example.com; see apps/web/src.')));
         has(problems, /absolute Windows path/);

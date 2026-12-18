@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const REPOSITORY = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,7 +40,7 @@ export function listFiles(dir, base = dir) {
     return out.sort();
 }
 
-export const isText = (path) => TEXT_EXTENSIONS.has(path.slice(path.lastIndexOf('.')).toLowerCase());
+export const isText = (path) => basename(path) === 'LICENSE' || TEXT_EXTENSIONS.has(path.slice(path.lastIndexOf('.')).toLowerCase());
 
 /** File bytes with CRLF turned into LF for text files, so builds match on every OS and checkout. */
 export function readPayloadBytes(path) {
@@ -60,7 +60,9 @@ export const ICON = `${SKILL_DIR}/assets/logo.png`;
  * Every file both clients install besides their own manifest. Nothing else ships: a new file
  * under skills/ fails the checks until it is added here on purpose.
  */
-export const SHARED_PAYLOAD = ['README.md', `${SKILL_DIR}/SKILL.md`, `${SKILL_DIR}/agents/openai.yaml`, ICON];
+export const SHARED_PAYLOAD = [
+    'LICENSE', 'README.md', `${SKILL_DIR}/LICENSE`, `${SKILL_DIR}/SKILL.md`, `${SKILL_DIR}/agents/openai.yaml`, ICON,
+];
 
 /** Files installed for each client, including Codex's generated portable manifest. */
 export function payloadFiles(client) {
@@ -129,6 +131,10 @@ export function repositoryEntries(root = ROOT) {
         entries[client.marketplace] = jsonText(marketplaceFor(name, root));
     }
     entries['plugins/bu-ble/plugin.json'] = jsonText(portableManifest(readJson(join(root, CLIENTS.codex.manifest))));
+    // Git installs and standalone skill copies both need the full notice.
+    const license = readPayloadBytes(join(root, '..', '..', 'LICENSE')).toString('utf8');
+    entries['plugins/bu-ble/LICENSE'] = license;
+    entries[`plugins/bu-ble/${SKILL_DIR}/LICENSE`] = license;
     return entries;
 }
 

@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { ICON, ROOT, SKILL_DIR, build, listFiles, parseScalar, parseYaml, readJson, splitFrontmatter, treeDigest } from '../scripts/lib.mjs';
+import { ICON, REPOSITORY, ROOT, SKILL_DIR, build, listFiles, parseScalar, parseYaml, readJson, splitFrontmatter, treeDigest } from '../scripts/lib.mjs';
 
 const temps = [];
 after(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
@@ -13,10 +13,10 @@ const tempOut = () => {
     return join(dir, 'out');
 };
 
-test('each client marketplace holds exactly the marketplace file, its manifest, the README, the skill and the icon', () => {
+test('each client marketplace ships only its manifests, notices, README, skill and icon', () => {
     const out = tempOut();
     build(out);
-    const shared = ['README.md', `${SKILL_DIR}/SKILL.md`, `${SKILL_DIR}/agents/openai.yaml`, `${SKILL_DIR}/assets/logo.png`].map((file) => `plugins/bu-ble/${file}`);
+    const shared = ['LICENSE', 'README.md', `${SKILL_DIR}/LICENSE`, `${SKILL_DIR}/SKILL.md`, `${SKILL_DIR}/agents/openai.yaml`, `${SKILL_DIR}/assets/logo.png`].map((file) => `plugins/bu-ble/${file}`);
     assert.deepEqual(listFiles(join(out, 'codex')), ['.agents/plugins/marketplace.json', 'plugins/bu-ble/.codex-plugin/plugin.json', 'plugins/bu-ble/plugin.json', ...shared].sort());
     assert.deepEqual(listFiles(join(out, 'claude-code')), ['.claude-plugin/marketplace.json', 'plugins/bu-ble/.claude-plugin/plugin.json', ...shared].sort());
 });
@@ -35,11 +35,17 @@ test('Codex reads onboarding and interface metadata from the portable manifest',
     });
 });
 
-test('the icon and the README ship byte for byte', () => {
+test('the icon, README and both license copies ship byte for byte', () => {
     const out = tempOut();
     build(out);
     const readme = readFileSync(join(ROOT, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
+    const license = readFileSync(join(REPOSITORY, 'LICENSE'), 'utf8');
+    assert.equal(readJson(join(REPOSITORY, 'package.json')).license, 'MIT');
+    assert.match(license, /^MIT License\n\nCopyright \(c\) \d{4} sinsickworks\n/);
     for (const client of ['codex', 'claude-code']) {
+        for (const file of ['LICENSE', `${SKILL_DIR}/LICENSE`]) {
+            assert.equal(readFileSync(join(out, client, 'plugins/bu-ble', file), 'utf8'), license);
+        }
         assert.ok(readFileSync(join(out, client, 'plugins/bu-ble', ICON)).equals(readFileSync(join(ROOT, ICON))));
         assert.equal(readFileSync(join(out, client, 'plugins/bu-ble/README.md'), 'utf8'), readme);
     }

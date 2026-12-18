@@ -8,6 +8,7 @@
   },
   "homepage": "https://bu-ble.com",
   "repository": "https://github.com/sinsickworks/bu-ble-plugins",
+  "license": "MIT",
   "keywords": [
     "bu-ble",
     "share",

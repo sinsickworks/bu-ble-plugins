@@ -173,6 +173,7 @@ export function checkSkill(root = ROOT) {
     }
     if (!parsed) return [...problems, 'SKILL.md has no --- frontmatter at the top'];
     const { data, body } = parsed;
+    if (data.license !== 'MIT') problems.push('SKILL.md must declare the MIT license');
     for (const key of Object.keys(data)) if (!SKILL_KEYS.has(key)) problems.push(`SKILL.md frontmatter key "${key}" is not accepted by both clients`);
     if (data.name !== SKILL_NAME || basename(dirname(path)) !== SKILL_NAME) problems.push(`skill name and folder must both be "${SKILL_NAME}"`);
     if (typeof data.name !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.name) || data.name.length > 64) problems.push('skill name must be hyphen-case, at most 64 characters');
@@ -369,6 +370,7 @@ export function checkManifests(root = ROOT) {
         if (JSON.stringify(codex[field]) !== JSON.stringify(claude[field])) problems.push(`"${field}" differs between ${CLIENTS.codex.manifest} and ${CLIENTS['claude-code'].manifest}`);
     }
     const name = claude.name;
+    if (claude.license !== 'MIT') problems.push('The plugin manifests must declare the MIT license');
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name ?? '')) problems.push('plugin name must be kebab-case');
     if (/^(claude|anthropic|anthropics|cc-plugin)(-|$)|^claude-code$|official/.test(name ?? '')) problems.push('plugin name reads as an official Anthropic plugin');
     if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(claude.version ?? '')) problems.push('version must be semantic, like 0.1.0');
@@ -410,6 +412,11 @@ export function checkPayload(root = ROOT) {
     }
     for (const file of SHARED_PAYLOAD) if (!existsSync(join(root, file))) problems.push(`${file} is listed in SHARED_PAYLOAD but missing`);
     if (problems.length) return problems;
+    const license = read(join(root, 'LICENSE'));
+    if (!license.startsWith('MIT License\n') || !license.includes('Permission is hereby granted') || !license.includes('THE SOFTWARE IS PROVIDED "AS IS"')) {
+        problems.push('LICENSE must contain the MIT license notice');
+    }
+    if (read(join(root, SKILL_DIR, 'LICENSE')) !== license) problems.push('The standalone skill LICENSE must match the plugin LICENSE');
     for (const client of Object.keys(CLIENTS)) {
         let files;
         try {

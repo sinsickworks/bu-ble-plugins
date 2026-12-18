@@ -78,4 +78,6 @@ If you copied just the project skill, remove that copy from the project.
 
 ## License
 
-This preview has no open-source license yet. The bu-ble name and logo identify the project.
+The plugins, skill, tools and documentation are available under the [MIT License](LICENSE). The plugin and the standalone skill each include a copy. Keep the copyright and license notice with copies or substantial portions of the software.
+
+The hosted bu-ble web app and server are outside this license. No trademark rights to the bu-ble name or logo are granted.

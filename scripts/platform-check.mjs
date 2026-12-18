@@ -3,8 +3,7 @@
 // throwaway config folders. Your own Codex and Claude Code settings are never read or changed:
 // every client command gets its own temporary CODEX_HOME or CLAUDE_CONFIG_DIR and working folder.
 // Nothing contacts bu-ble.com, no model is called, and nothing is submitted or published.
-// Plugin directory findings that wait on a company decision, such as the license, are listed as
-// publishing blockers at the end. They don't fail the run; any other finding does.
+// Every directory finding fails the run, including a missing license.
 //
 //   node scripts/platform-check.mjs            skip a client that isn't installed
 //   node scripts/platform-check.mjs --require  fail instead of skipping
@@ -22,14 +21,8 @@ const out = join(temp, 'build');
 const plugin = readJson(join(ROOT, '.claude-plugin/plugin.json')).name;
 const id = `${plugin}@${MARKETPLACE_NAME}`;
 const results = [];
-/** Findings that only matter for a directory submission, not for local use. */
-const blockers = [];
 /** Observations that neither pass nor fail a step. */
 const notes = [];
-/** Plugin directory findings that are expected until the company decides them. Any other finding fails. */
-const KNOWN_BLOCKERS = {
-    LICENSE_MISSING: 'no license has been chosen for the plugin',
-};
 
 const quote = (value) => (/^[\w@%+=:,./\\-]+$/.test(value) ? value : `"${value.replace(/"/g, '\\"')}"`);
 
@@ -205,9 +198,7 @@ else {
         return `provides ${skills.join(', ')}`;
     });
     await step('claude-code', 'validate --strict source folder', () => expectOk(run('claude', ['plugin', 'validate', '--strict', ROOT], { env }), 'validate').stdout.trim().split('\n').pop());
-    // The plugin directory's review profile, on the built plugin as it would be handed over: on its
-    // own, outside any repository. Findings that wait on a company decision are publishing blockers,
-    // listed at the end; any other finding fails, as does a README or icon finding.
+    // Validate the installed plugin outside any repository so repository files cannot mask omissions.
     await step('claude-code', 'validate --profile directory --strict, standalone build', () => {
         const git = spawnSync('git', ['-C', pluginDir, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', windowsHide: true });
         if (git.status === 0) throw new Error(`the build is inside the repository ${git.stdout.trim()}; the standalone check needs a folder outside any repository`);
@@ -218,13 +209,9 @@ else {
         const manifestIssues = [...(report.manifest?.errors ?? []), ...(report.manifest?.warnings ?? [])];
         if (manifestIssues.length) throw new Error(`manifest issues: ${JSON.stringify(manifestIssues)}`);
         if (directory.incomplete || directory.undecided?.length) throw new Error(`the review was incomplete: ${JSON.stringify(directory.undecided)}`);
-        const unexpected = directory.findings.filter((finding) => !Object.hasOwn(KNOWN_BLOCKERS, finding.code));
-        if (unexpected.length) throw new Error(unexpected.map((finding) => `${finding.code}: ${finding.message}`).join(' | '));
-        for (const finding of directory.findings) blockers.push(`${finding.code} (${KNOWN_BLOCKERS[finding.code]})`);
-        if ((result.status === 0) !== (directory.findings.length === 0)) throw new Error(`exit ${result.status} does not match ${directory.findings.length} finding(s)`);
-        return directory.findings.length
-            ? `README and icon accepted; only ${directory.findings.map((finding) => finding.code).join(', ')} remains, see publishing blockers`
-            : 'no directory findings';
+        if (directory.findings.length) throw new Error(directory.findings.map((finding) => `${finding.code}: ${finding.message}`).join(' | '));
+        if (result.status !== 0) throw new Error(`directory validation exited with ${result.status}`);
+        return 'no directory findings';
     });
     await step('claude-code', 'session-only --plugin-dir', () => {
         const list = lastJson(expectOk(run('claude', ['--plugin-dir', pluginDir, 'plugin', 'list', '--json'], { env, cwd: project }), 'plugin list').stdout);
@@ -306,7 +293,8 @@ else {
     await step('codex', 'plugin add', () => {
         const result = lastJson(expectOk(run('codex', ['plugin', 'add', id, '--json'], { env }), 'plugin add').stdout);
         const installed = listFiles(result.installedPath);
-        if (!installed.includes(`${SKILL_DIR}/SKILL.md`) || (!checkout && installed.includes('.claude-plugin/plugin.json'))) throw new Error(`installed files: ${installed.join(', ')}`);
+        const required = ['LICENSE', `${SKILL_DIR}/LICENSE`, `${SKILL_DIR}/SKILL.md`];
+        if (required.some((file) => !installed.includes(file)) || (!checkout && installed.includes('.claude-plugin/plugin.json'))) throw new Error(`installed files: ${installed.join(', ')}`);
         const config = readFileSync(join(env.CODEX_HOME, 'config.toml'), 'utf8');
         if (!config.includes(`[plugins."${id}"]`)) throw new Error('config.toml does not enable the plugin');
         return `installed ${installed.length} files`;
@@ -351,10 +339,6 @@ for (const { client, name, state, detail } of results) {
     console.log(`${state.padEnd(4)} ${client} · ${name}${detail ? ` — ${detail}` : ''}`);
 }
 for (const note of notes) console.log(`note ${note}`);
-if (blockers.length) {
-    console.log('\nPublishing blockers. They stop a plugin directory submission, not local use:');
-    for (const blocker of blockers) console.log(`  - ${blocker}`);
-}
 if (args.has('--keep')) console.log(`\nTemporary folders kept in ${temp}`);
 else rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
 const failed = results.filter(({ state }) => state === 'FAIL').length;

@@ -3,6 +3,7 @@
   "homepage": "https://bu-ble.com",
   "repository": { "type": "git", "url": "git+https://github.com/sinsickworks/bu-ble-plugins.git" },
   "private": true,
+  "license": "MIT",
   "description": "bu-ble plugin for Codex and Claude Code: share one HTML page as a live bu-ble link.",
   "type": "module",
   "engines": {

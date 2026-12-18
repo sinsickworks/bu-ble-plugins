@@ -9,6 +9,7 @@
   },
   "homepage": "https://bu-ble.com",
   "repository": "https://github.com/sinsickworks/bu-ble-plugins",
+  "license": "MIT",
   "icon": "./skills/share-web-app/assets/logo.png",
   "keywords": [
     "bu-ble",

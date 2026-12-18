@@ -6,7 +6,7 @@ A Git checkout is a marketplace for both clients. The installable directory is [
 
 1. Edit `plugins/bu-ble/skills/share-web-app/SKILL.md`, its `agents/openai.yaml`, or the user guide in `plugins/bu-ble/README.md`.
 2. For metadata changes, update `plugins/bu-ble/.codex-plugin/plugin.json` and `plugins/bu-ble/.claude-plugin/plugin.json`. Keep the name, version, description, author, home page, repository, license and keywords consistent.
-3. Run `npm run sync` to regenerate the three files below. Commit those files with the source changes.
+3. Run `npm run sync` to regenerate the files below. Commit those files with the source changes. Edit the license notice only in the repository's root `LICENSE`.
 4. Use `npm run build` to refresh any standalone copies in `dist/`. Run the checks before publishing a change.
 
 | Generated file | Purpose |
@@ -14,6 +14,8 @@ A Git checkout is a marketplace for both clients. The installable directory is [
 | `.agents/plugins/marketplace.json` | Codex marketplace |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace |
 | `plugins/bu-ble/plugin.json` | [Portable plugin manifest](https://developers.openai.com/plugins/build/plugins) with OpenAI card and onboarding settings |
+| `plugins/bu-ble/LICENSE` | MIT notice for installed plugins |
+| `plugins/bu-ble/skills/share-web-app/LICENSE` | MIT notice for the standalone skill |
 
 The icon is a 512 × 512 PNG inside the skill. Check its provenance and update the pinned hash in `scripts/check.mjs` if it changes. Every installed file belongs to the explicit file list in `scripts/lib.mjs`. Keep the allowed command flags aligned with the [CLI protocol](https://github.com/sinsickworks/bu-ble-cli/blob/main/docs/cli-share-v1.md).
 

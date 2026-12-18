@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Refresh the two repository marketplace entries and the portable plugin card.
+// Refresh the two marketplace entries, portable plugin card and license copies.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { REPOSITORY, repositoryEntries } from './lib.mjs';

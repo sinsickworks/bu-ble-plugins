@@ -1,5 +1,6 @@
 ---
 name: share-web-app
+license: MIT
 description: Share one self-contained HTML page, such as a small game, demo or prototype, as a public, live bu-ble.com link that the person approves in their own browser, using the local bu-ble CLI. Use when someone wants others to open a single .html file now, in any language (for example "이거 친구한테 공유해줘" or "put this HTML game online"). Skip it for permanent or always-on hosting, a platform the person named (GitHub Pages, Netlify, Vercel and others), pages that need a server, confidential or private material, and multi-file builds unless the person agrees to a single-file copy.
 ---
 

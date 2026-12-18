@@ -16,7 +16,14 @@ Both clients use [one skill](plugins/bu-ble/skills/share-web-app/SKILL.md). It c
 
 ## Install
 
-The plugin is available from this Git repository. You can install it without building this project. For the command-line handoff, install the [bu-ble CLI](https://github.com/sinsickworks/bu-ble-cli#get-started) and make sure `bu-ble --version` works in the terminal that starts your agent. The plugin never installs the CLI automatically.
+Start with Node.js 22.18 or later. Install the [bu-ble CLI](https://www.npmjs.com/package/@bu-ble/cli) in the terminal that starts your agent.
+
+```sh
+npm install --global @bu-ble/cli
+bu-ble --version
+```
+
+Then install the plugin from this Git repository using the commands for your client. The plugin never installs the CLI automatically. If you prefer to skip the CLI, use [manual import](plugins/bu-ble/README.md#before-you-start).
 
 ### Claude Code
 

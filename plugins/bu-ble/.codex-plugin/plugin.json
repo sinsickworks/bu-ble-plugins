@@ -20,15 +20,16 @@
   "onboardingSkill": "./skills/share-web-app/SKILL.md",
   "interface": {
     "displayName": "bu-ble",
-    "shortDescription": "Share an HTML page as a live link",
-    "longDescription": "Share one self-contained HTML page, such as a small game or demo, as a live bu-ble.com link. You review the page and choose Open publicly in your own browser, and the link works while that tab stays open. Needs the bu-ble CLI on your PATH. Without it, the skill shows how to use Paste a page on bu-ble.com instead.",
+    "shortDescription": "Share a live HTML demo",
+    "longDescription": "Turn a single HTML game, demo or prototype into a live link. Check the file locally, review its source in your browser and choose whether to open it publicly on bu-ble.com. Public demos appear on Pops. Visitors can read and keep the source, and a direct WebRTC connection can reveal your IP address. Keep your host tab open and online while people visit. Use the bu-ble CLI on your PATH or follow the manual import steps.",
     "developerName": "bu-ble",
-    "category": "Productivity",
+    "category": "Developer Tools",
     "capabilities": [
       "Read",
       "Write"
     ],
-    "websiteURL": "https://bu-ble.com",
+    "websiteURL": "https://github.com/sinsickworks/bu-ble-plugins",
+    "supportURL": "https://github.com/sinsickworks/bu-ble-plugins/issues",
     "defaultPrompt": [
       "Use bu-ble to share ./index.html with my friends.",
       "Use bu-ble to check whether ./game.html can be shared as one page."

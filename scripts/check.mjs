@@ -26,7 +26,7 @@ const CODEX_MANIFEST_KEYS = new Set([
 ]);
 const CODEX_INTERFACE_KEYS = new Set([
     'displayName', 'shortDescription', 'longDescription', 'developerName', 'category', 'capabilities', 'websiteURL',
-    'privacyPolicyURL', 'termsOfServiceURL', 'defaultPrompt', 'brandColor', 'composerIcon', 'logo', 'screenshots',
+    'supportURL', 'privacyPolicyURL', 'termsOfServiceURL', 'defaultPrompt', 'brandColor', 'composerIcon', 'logo', 'screenshots',
 ]);
 /** This plugin ships instructions only. Code that runs on install or in every session needs a deliberate change here. */
 const FORBIDDEN_COMPONENTS = ['hooks', 'mcpServers', 'lspServers', 'apps', 'commands', 'agents', 'channels', 'userConfig'];
@@ -377,6 +377,12 @@ export function checkManifests(root = ROOT) {
     for (const key of Object.keys(claude)) if (!CLAUDE_MANIFEST_KEYS.has(key)) problems.push(`${CLIENTS['claude-code'].manifest}: unknown field "${key}"`);
     for (const key of Object.keys(codex)) if (!CODEX_MANIFEST_KEYS.has(key)) problems.push(`${CLIENTS.codex.manifest}: unknown field "${key}"`);
     for (const key of Object.keys(codex.interface ?? {})) if (!CODEX_INTERFACE_KEYS.has(key)) problems.push(`${CLIENTS.codex.manifest}: unknown interface field "${key}"`);
+    const subtitle = codex.interface?.shortDescription;
+    if (typeof subtitle !== 'string' || !subtitle.trim() || [...subtitle].length > 30) problems.push('The listing subtitle must be 1 to 30 characters');
+    for (const field of ['websiteURL', 'supportURL']) {
+        const value = codex.interface?.[field];
+        if (!URL.canParse(value) || new URL(value).protocol !== 'https:') problems.push(`${field} must be an absolute HTTPS URL`);
+    }
     for (const [client, manifest] of Object.entries(manifests)) {
         for (const key of FORBIDDEN_COMPONENTS) if (key in manifest) problems.push(`${CLIENTS[client].manifest}: "${key}" adds code or tools to the plugin; this plugin ships the skill only`);
         for (const path of manifestPaths(manifest)) {

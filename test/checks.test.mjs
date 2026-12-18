@@ -182,6 +182,17 @@ describe('openai.yaml', () => {
 });
 
 describe('manifests', () => {
+    test('the public listing needs a short subtitle and a secure support link', () => {
+        const root = fixture((dir) => edit(dir, '.codex-plugin/plugin.json', (text) => {
+            const card = JSON.parse(text);
+            card.interface.shortDescription = 'x'.repeat(31);
+            card.interface.supportURL = 'mailto:help@example.com';
+            return JSON.stringify(card);
+        }));
+        const problems = checkManifests(root);
+        has(problems, /subtitle/);
+        has(problems, /supportURL must be an absolute HTTPS URL/);
+    });
     test('shared fields must agree', () => {
         has(checkManifests(fixture((root) => edit(root, '.codex-plugin/plugin.json', (text) => text.replace('"0.1.0"', '"0.2.0"')))), /"version" differs/);
     });

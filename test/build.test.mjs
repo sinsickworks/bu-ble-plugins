@@ -60,7 +60,7 @@ test('marketplace entries follow each client\'s documented format', () => {
         name: 'bu-ble',
         source: { source: 'local', path: './plugins/bu-ble' },
         policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' },
-        category: 'Productivity',
+        category: 'Developer Tools',
     }]);
     const claude = readJson(join(out, 'claude-code/.claude-plugin/marketplace.json'));
     assert.equal(claude.name, 'bu-ble-plugins');

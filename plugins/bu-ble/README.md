@@ -2,11 +2,11 @@
 
 Share one self-contained HTML page, such as a small game, demo or prototype, as a public, live bu-ble.com link. Ask your coding agent in your own words, in any language. It checks the page on your computer with the `bu-ble` command, then bu-ble opens in your browser. There you review the page and decide whether to open it publicly. Nothing goes live until you choose.
 
-This developer preview works with Claude Code and Codex. The repository contains a Git marketplace for each client.
+The plugin works with Claude Code and Codex. The repository contains a Git marketplace for each client.
 
 ## Before you start
 
-- Install the bu-ble CLI from the project's GitHub repository and place `bu-ble` on your PATH. This plugin does not download or install programs.
+- Install the official `@bu-ble/cli` package from npm with Node.js 22.18 or later and check that `bu-ble --version` works in your terminal. This plugin does not download or install programs.
 - On the local page the CLI opens, click **Review in bu-ble** to inspect the source in a second tab on bu-ble.com. If it doesn't open, check for a blocked popup or an error. Make sure there isn't already a live room before trying manual import.
 - To share by hand, first check the page for anything private. Then open https://bu-ble.com/?make=1 and choose **Paste a page**. If that page doesn't offer it, look for **Paste a page** on the bu-ble.com home page. Choose **Choose a file**, pick your `.html` file, review it and choose **Open**.
 

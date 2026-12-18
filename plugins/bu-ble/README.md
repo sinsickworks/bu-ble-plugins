@@ -7,7 +7,7 @@ This developer preview works with Claude Code and Codex. The repository contains
 ## Before you start
 
 - Install the bu-ble CLI from the project's GitHub repository and place `bu-ble` on your PATH. This plugin does not download or install programs.
-- Sharing needs a compatible bu-ble web build. If the review doesn't open, check the browser for a blocked popup or an error. Make sure there isn't already a live room before trying manual import.
+- On the local page the CLI opens, click **Review in bu-ble** to inspect the source in a second tab on bu-ble.com. If it doesn't open, check for a blocked popup or an error. Make sure there isn't already a live room before trying manual import.
 - To share by hand, first check the page for anything private. Then open https://bu-ble.com/?make=1 and choose **Paste a page**. If that page doesn't offer it, look for **Paste a page** on the bu-ble.com home page. Choose **Choose a file**, pick your `.html` file, review it and choose **Open**.
 
 ## Use it

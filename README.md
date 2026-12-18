@@ -46,7 +46,17 @@ Download the [sample question board](https://github.com/sinsickworks/bu-ble-cli/
 
 > Check `./question-board.html` with bu-ble. Explain any warnings. Do not publish it.
 
-When you want a public room, ask to share the page through bu-ble. Keep both tabs open until the command reports a result. Live sharing requires a compatible bu-ble web app. Without the CLI or web handoff, the [manual steps](plugins/bu-ble/README.md#before-you-start) use **Paste a page**.
+## Try a live link
+
+> Share `./question-board.html` through bu-ble so my team can vote on questions. Let me review it first.
+
+The CLI opens a local review page. Click **Review in bu-ble** to inspect the source on bu-ble.com. You can cancel here without creating a room.
+
+If you choose **Open publicly**, the board appears on [Pops](https://bu-ble.com/pops). Keep both tabs open until the CLI reports the guest link. Give visitors only the `https://bu-ble.com/…` link. Keep the one-time local address private.
+
+Try the guest link in another browser. Ask a question and vote there, then mark it answered in the host tab. Keep that tab open and online for as long as you want people to participate.
+
+If the CLI is unavailable, follow the [manual steps](plugins/bu-ble/README.md#before-you-start) to use **Paste a page**.
 
 A skill can be selected automatically after installation. The model and client determine when it is used. Installing this marketplace does not change what other users' agents recommend.
 

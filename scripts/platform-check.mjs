@@ -8,9 +8,10 @@
 //   node scripts/platform-check.mjs            skip a client that isn't installed
 //   node scripts/platform-check.mjs --require  fail instead of skipping
 //   node scripts/platform-check.mjs --repository  install the Git layout for both clients
+//   node scripts/platform-check.mjs --opencode  also check native project skill discovery
 //   node scripts/platform-check.mjs --keep     keep the temporary folders for inspection
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CLIENTS, ICON, MARKETPLACE_NAME, REPOSITORY, ROOT, SKILL_DIR, SKILL_NAME, build, listFiles, readJson } from './lib.mjs';
@@ -331,6 +332,37 @@ else {
         const names = skillList(project, { CODEX_HOME: fresh('codex-home-project') });
         if (!names.includes(SKILL_NAME)) throw new Error(`skills list: ${names.join(', ')}`);
         return `model sees ${SKILL_NAME} only in that project`;
+    });
+}
+
+// Request this check explicitly so contributors can still validate the two marketplace clients alone.
+if (args.has('--opencode')) {
+    await step('opencode', 'discover the project skill without calling a model', () => {
+        const cwd = fresh('opencode-project');
+        if (checkout) {
+            expectOk(run(process.execPath, [join(REPOSITORY, 'scripts/install-opencode.mjs'), cwd]), 'install-opencode');
+        } else {
+            cpSync(join(out, 'opencode'), cwd, { recursive: true });
+        }
+        const home = fresh('opencode-home');
+        const env = {
+            HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: fresh('config'), XDG_DATA_HOME: fresh('data'),
+            XDG_STATE_HOME: fresh('state'), XDG_CACHE_HOME: fresh('cache'),
+            OPENCODE_DISABLE_MODELS_FETCH: 'true', OPENCODE_DISABLE_AUTOUPDATE: 'true',
+        };
+        const result = run('opencode', ['debug', 'skill', '--pure'], {
+            cwd, env, unset: [...CREDENTIALS, 'OPENCODE_CONFIG', 'OPENCODE_CONFIG_CONTENT', 'OPENCODE_CONFIG_DIR'],
+        });
+        // The full output can contain unrelated local skills. Do not include it in errors.
+        if (result.status !== 0) throw new Error('opencode debug skill --pure failed. Check your OpenCode version.');
+        let skills;
+        try { skills = JSON.parse(result.stdout); } catch { throw new Error('Expected JSON from opencode debug skill'); }
+        const entries = skills.filter((item) => item.name === SKILL_NAME);
+        const path = join(cwd, '.opencode', SKILL_DIR, 'SKILL.md');
+        if (entries.length !== 1 || !entries[0].location || realpathSync(entries[0].location) !== realpathSync(path)) {
+            throw new Error('OpenCode did not find the installed project skill exactly once');
+        }
+        return SKILL_NAME;
     });
 }
 

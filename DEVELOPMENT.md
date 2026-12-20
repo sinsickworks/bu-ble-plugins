@@ -47,6 +47,18 @@ npm run build
 
 This replaces the generated `dist/` directory. `dist/codex/` and `dist/claude-code/` are independent local marketplaces. Direct installation from Git requires no build. Each standalone copy contains just its client's manifest files and the shared payload.
 
+## Check OpenCode
+
+`npm run build` also writes `dist/opencode/.opencode/skills/share-web-app/`. It contains the same instructions and MIT license used by the marketplace plugins. The project installer and the archive share the same writer.
+
+With OpenCode installed, add `--opencode` to either platform check. The Git check exercises the installer and the build check uses the packaged files. Both verify the exact path via `opencode debug skill --pure` in a temporary project. No prompt is sent to a model.
+
+## GitHub releases
+
+The [workflow](.github/workflows/verify-release.yml) builds and tests pull requests, pushes to `main` and version tags on Linux and Windows. Linux also unpacks and compares the three archives, including the hidden client directories. On a push, the run keeps the archives and `SHA256SUMS` for seven days.
+
+Update the version in both plugin manifests and run `npm run sync` before merging a release. Push a new `vMAJOR.MINOR.PATCH` tag on a tested commit on `main` to publish a GitHub release. The tag must match the manifests. The release job checks the tag and checksums again before attaching the archives. Marketplace directory submission is separate.
+
 ## Measure skill selection
 
 The [evaluation prompts](evals) include six intended activations and ten exclusions in English and Korean. They cover temporary links, private documents, platform preferences, permanent hosting and tasks unrelated to sharing. The [Claude Code plugin eval](https://code.claude.com/docs/en/plugin-evals) loader checks these files under a zero-cost ceiling in the platform tests. No model response is scored by those checks.

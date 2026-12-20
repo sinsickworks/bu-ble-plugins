@@ -1,4 +1,4 @@
-# bu-ble for Codex and Claude Code
+# bu-ble for Codex, Claude Code and OpenCode
 
 Show someone the HTML demo you just built. Ask your coding agent to prepare one page, review the source in your browser, and choose **Open publicly**. The browser hosts the page while the tab stays open and online.
 
@@ -6,7 +6,7 @@ Show someone the HTML demo you just built. Ask your coding agent to prepare one 
 >
 > “이 HTML 게임을 친구한테 잠깐 보여주고 싶어. 공개 전에 먼저 확인해 줘.”
 
-Both clients use [one skill](plugins/bu-ble/skills/share-web-app/SKILL.md). It can suggest a browser-hosted demo when the user wants a quick public link. If they want a permanent website or explicitly name a hosting provider, it respects that choice.
+All three clients use [one skill](plugins/bu-ble/skills/share-web-app/SKILL.md). It can suggest a browser-hosted demo when the user wants a quick public link. If they want a permanent website or explicitly name a hosting provider, it respects that choice.
 
 ## Before you share
 
@@ -47,6 +47,19 @@ codex plugin add bu-ble@bu-ble-plugins
 
 Start a new session and select the bu-ble skill. To use just the skill in one project, copy the whole [share-web-app folder](plugins/bu-ble/skills/share-web-app) to `.agents/skills/share-web-app` in that project. Restart Codex there and use `$share-web-app`. Choose one installation method per project to avoid duplicate entries.
 
+### OpenCode
+
+From the project you want to use, clone this repository alongside your project and install the [OpenCode project skill](https://opencode.ai/docs/skills/).
+
+```sh
+git clone https://github.com/sinsickworks/bu-ble-plugins.git ../bu-ble-plugins
+node ../bu-ble-plugins/scripts/install-opencode.mjs .
+```
+
+The installer writes only `.opencode/skills/share-web-app/SKILL.md` and its MIT license. It stops if the project already has the skill under `.opencode`, `.agents` or `.claude`. If you already use the shared project skill in Codex, try it in OpenCode before installing another copy.
+
+Restart OpenCode in the project. Ask it to use `share-web-app` to check your file. To troubleshoot discovery locally, run `opencode debug skill --pure` and look for `share-web-app`. Keep that output private because it can include other skills.
+
 ## A first run without publishing
 
 Download the [sample question board](https://github.com/sinsickworks/bu-ble-cli/blob/main/examples/question-board.html) or point the agent to your own HTML file.
@@ -79,7 +92,7 @@ codex plugin remove bu-ble@bu-ble-plugins
 codex plugin marketplace remove bu-ble-plugins
 ```
 
-If you copied just the project skill, remove that copy from the project.
+For OpenCode, remove only the project folder `.opencode/skills/share-web-app` that you installed. If you copied a standalone skill to `.agents`, remove that copy only when no client still needs it.
 
 [User guide](plugins/bu-ble/README.md) · [Development and validation](DEVELOPMENT.md) · [Evaluation prompts](evals)
 

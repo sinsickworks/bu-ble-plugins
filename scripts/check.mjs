@@ -568,9 +568,14 @@ export function checkBuild(root = ROOT) {
                 if (!existsSync(built) || !readPayloadBytes(join(root, file)).equals(readFileSync(built))) problems.push(`${client}: ${file} differs from the source`);
             }
         }
+        const openCode = join(temps[0], 'out', 'opencode');
+        const expected = ['LICENSE', 'SKILL.md'].map((name) => `.opencode/${SKILL_DIR}/${name}`);
+        if (first.opencode !== second.opencode || JSON.stringify(listFiles(openCode)) !== JSON.stringify(expected)) {
+            problems.push('opencode: expected one reproducible project skill with its license');
+        }
         const distDir = join(root === ROOT ? REPOSITORY : root, 'dist');
         if (isDirectory(distDir)) {
-            for (const client of Object.keys(CLIENTS)) {
+            for (const client of Object.keys(first)) {
                 if (treeDigest(join(distDir, client)).digest !== first[client]) problems.push(`dist/${client} is out of date; run node scripts/build.mjs`);
             }
         }

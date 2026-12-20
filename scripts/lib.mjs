@@ -1,6 +1,6 @@
 // Shared helpers for the build, the checks and the tests. Node built-ins only.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -146,6 +146,26 @@ function assertDisposable(outDir) {
     throw new Error(`Refusing to replace ${target}: builds go to ${resolve(REPOSITORY, 'dist')} or a bu-ble-plugin-* temporary folder.`);
 }
 
+/** OpenCode loads a project skill directly. No hooks, client configuration or marketplace. */
+export function installOpenCode(project, root = ROOT) {
+    if (!statSync(project).isDirectory()) throw new Error('Choose an existing project directory.');
+    const files = ['LICENSE', 'SKILL.md'].map((file) => [file, readPayloadBytes(join(root, SKILL_DIR, file))]);
+    for (const source of ['.agents', '.claude', '.opencode']) {
+        const path = join(project, source, SKILL_DIR);
+        if (existsSync(path) || existsSync(path + '.md')) throw new Error(`Skill already present under ${source}/skills. Check the existing copy before installing.`);
+    }
+    let parent = project;
+    for (const folder of ['.opencode', 'skills']) {
+        parent = join(parent, folder);
+        if (!lstatSync(parent, { throwIfNoEntry: false })) mkdirSync(parent);
+        if (!lstatSync(parent).isDirectory()) throw new Error(`Expected a real directory at ${parent}`);
+    }
+    const target = join(parent, SKILL_NAME);
+    mkdirSync(target);
+    for (const [file, bytes] of files) writeFileSync(join(target, file), bytes, { flag: 'wx' });
+    return target;
+}
+
 /** Replace `outDir` with a fresh build for every client. Returns { client: digest }. */
 export function build(outDir = join(REPOSITORY, 'dist'), root = ROOT) {
     const target = assertDisposable(outDir);
@@ -160,6 +180,10 @@ export function build(outDir = join(REPOSITORY, 'dist'), root = ROOT) {
         }
         digests[client] = treeDigest(join(target, client)).digest;
     }
+    const project = join(target, 'opencode');
+    mkdirSync(project);
+    installOpenCode(project, root);
+    digests.opencode = treeDigest(project).digest;
     return digests;
 }
 

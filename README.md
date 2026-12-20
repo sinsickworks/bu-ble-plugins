@@ -13,6 +13,7 @@ All three clients use [one skill](plugins/bu-ble/skills/share-web-app/SKILL.md).
 - **Public from the start.** The page appears on Pops. Anyone can visit and read the source. Remove credentials and private information first.
 - **A browser stays in the loop.** The agent prepares the page. A person chooses **Open publicly** or **Cancel**. Direct WebRTC connections can reveal IP addresses.
 - **One UTF-8 HTML file up to 256 KiB.** Keep scripts and styles inline. A backend, private document or always-on site needs a different setup.
+- **Small static sites and React/Vite builds.** If `bu-ble --help` lists `bundle`, the skill can prepare a single local copy from the built page and linked assets with your permission. Ask “Make a copy of `dist/index.html` with the assets inside and check it without publishing.” The same size limit applies. Older CLI versions require a self-contained export.
 
 ## Install
 

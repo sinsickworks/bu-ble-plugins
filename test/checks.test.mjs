@@ -155,6 +155,13 @@ describe('skill commands follow docs/cli-share-v1.md', () => {
     test('flags that take a value need one', () => {
         has(checkSkillCommands(fixture(addToSkill('Run `bu-ble share game.html --timeout --json`.'))), /"--timeout" needs a value/);
     });
+    test('bundle requires a destination and JSON and refuses share flags', () => {
+        const problems = checkSkillCommands(fixture((dir) => edit(dir, skill,
+            (text) => text.replace('bu-ble bundle PAGE --out NEW.html --json', 'bu-ble bundle PAGE --no-open'))));
+        has(problems, /"bu-ble bundle" needs --out/);
+        has(problems, /"--no-open" is not a flag of "bu-ble bundle"/);
+        has(problems, /never runs "bu-ble bundle/);
+    });
     test('the development origin must be loopback with a port', () => {
         has(checkSkillCommands(fixture(addToSkill('Set `BUBLE_DEV_ORIGIN=https://staging.bu-ble.com`.'))), /BUBLE_DEV_ORIGIN must be/);
         has(checkSkillCommands(fixture(addToSkill('Set `BUBLE_TOKEN=abc bu-ble check x --json`.'))), /sets BUBLE_TOKEN/);

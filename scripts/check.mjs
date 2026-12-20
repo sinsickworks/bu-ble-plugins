@@ -34,6 +34,7 @@ const SHARED_MANIFEST_FIELDS = ['name', 'version', 'description', 'author', 'hom
 
 // bu-ble-cli, browser handoff v1. Keep these flags aligned with the CLI.
 const CLI_FLAGS = {
+    bundle: { '--out': true, '--json': false },
     check: { '--title': true, '--json': false },
     pack: { '--out': true, '--title': true, '--json': false },
     share: { '--title': true, '--json': false, '--no-open': false, '--timeout': true },
@@ -293,7 +294,7 @@ export function checkSkillCommands(root = ROOT) {
         }
         if (words[0] !== 'bu-ble') continue;
         const [, sub, ...args] = words;
-        if (sub === undefined) continue;
+        if (sub === undefined || (sub === '--help' && args.length === 0)) continue;
         const flags = CLI_FLAGS[sub];
         if (!flags) {
             problems.push(`\`${span}\` uses "bu-ble ${sub}", which the CLI v1 contract does not define`);
@@ -311,10 +312,10 @@ export function checkSkillCommands(root = ROOT) {
             if (flags[arg] && (index + 1 >= args.length || args[index + 1].startsWith('--'))) problems.push(`\`${span}\`: "${arg}" needs a value`);
             if (flags[arg]) index++;
         }
-        if (sub === 'pack' && !used.has('--out')) problems.push(`\`${span}\`: "bu-ble pack" needs --out`);
+        if ((sub === 'pack' || sub === 'bundle') && !used.has('--out')) problems.push(`\`${span}\`: "bu-ble ${sub}" needs --out`);
         if (used.has('--json')) seen.add(sub);
     }
-    for (const sub of ['check', 'share']) if (!seen.has(sub)) problems.push(`the skill never runs "bu-ble ${sub} ... --json", so results would not be machine-readable`);
+    for (const sub of ['bundle', 'check', 'share']) if (!seen.has(sub)) problems.push(`the skill never runs "bu-ble ${sub} ... --json", so results would not be machine-readable`);
     return problems;
 }
 

@@ -61,7 +61,7 @@ Update the version in both plugin manifests and run `npm run sync` before mergin
 
 ## Measure skill selection
 
-The [evaluation prompts](evals) include six intended activations and ten exclusions in English and Korean. They cover temporary links, private documents, platform preferences, permanent hosting and tasks unrelated to sharing. The [Claude Code plugin eval](https://code.claude.com/docs/en/plugin-evals) loader checks these files under a zero-cost ceiling in the platform tests. No model response is scored by those checks.
+The [evaluation prompts](evals) include eight intended activations and ten exclusions in English and Korean. They cover temporary links, static and Vite builds, private documents, platform preferences, permanent hosting and tasks unrelated to sharing. The [Claude Code plugin eval](https://code.claude.com/docs/en/plugin-evals) loader checks these files under a zero-cost ceiling in the platform tests. No model response is scored by those checks.
 
 For an actual evaluation, make a disposable copy of `plugins/bu-ble` and copy `evals/` inside it. Run `claude plugin eval PATH_TO_COPY` after reviewing the prompts. This uses your Claude Code account and counts toward usage. Keep the read-only tool restrictions in the prompts. Keep results out of version control.
 

@@ -2,7 +2,7 @@
 
 Share one self-contained HTML page, such as a small game, demo or prototype, as a public, live bu-ble.com link. Ask your coding agent in your own words, in any language. It checks the page on your computer with the `bu-ble` command, then bu-ble opens in your browser. There you review the page and decide whether to open it publicly. Nothing goes live until you choose.
 
-The plugin works with Claude Code and Codex. The repository contains a Git marketplace for each client.
+The repository includes marketplaces for Claude Code and Codex, plus an OpenCode project skill.
 
 ## Before you start
 
@@ -11,6 +11,8 @@ The plugin works with Claude Code and Codex. The repository contains a Git marke
 - To share by hand, first check the page for anything private. Then open https://bu-ble.com/?make=1 and choose **Paste a page**. If that page doesn't offer it, look for **Paste a page** on the bu-ble.com home page. Choose **Choose a file**, pick your `.html` file, review it and choose **Open**.
 
 ## Use it
+
+For a small static site or built React/Vite demo, select the HTML entry and ask the agent to make a new single-file copy and check it locally. This requires a CLI that lists `bundle` in its help. Review the copy, including embedded images and code, before sharing. The output must fit in 256 KiB.
 
 Ask, for example:
 

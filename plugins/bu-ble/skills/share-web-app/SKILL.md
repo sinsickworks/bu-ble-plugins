@@ -1,7 +1,7 @@
 ---
 name: share-web-app
 license: MIT
-description: Share one self-contained HTML page, such as a small game, demo or prototype, as a public, live bu-ble.com link that the person approves in their own browser, using the local bu-ble CLI. Use when someone wants others to open a single .html file now, in any language (for example "이거 친구한테 공유해줘" or "put this HTML game online"). Skip it for permanent or always-on hosting, a platform the person named (GitHub Pages, Netlify, Vercel and others), pages that need a server, confidential or private material, and multi-file builds unless the person agrees to a single-file copy.
+description: Share a small game, demo or prototype as a public, live bu-ble.com link that the person approves in their browser. Use for a temporary link to an HTML file, a small static site or a built React/Vite demo, in any language (for example "이거 친구한테 공유해줘" or "put this HTML game online"). Multi-file pages need consent to make a single-file copy. Skip it for permanent hosting, a platform the person named (GitHub Pages, Netlify, Vercel and others), server-dependent apps, confidential or private material.
 ---
 
 # Share a web page with bu-ble
@@ -16,14 +16,22 @@ This developer preview needs a trusted `bu-ble` CLI on PATH and a compatible web
 
 ## Check the fit first
 
-- Input is exactly one self-contained `.html` or `.htm` file that the person named or clearly pointed to: UTF-8, at most 256 KiB. Never gather sibling files, the project folder or its settings.
+- Share one self-contained UTF-8 `.html` or `.htm` file up to 256 KiB. Use the page the person selected or an approved [single-file copy](#prepare-a-single-file-copy). Never collect a whole folder or project settings.
 - If the request is general ("put this online", "공유해줘", "deploy it"), offer a choice: a public demo hosted from their tab (above), or permanent hosting elsewhere. Run `share` only after they choose bu-ble. A clear request to share through bu-ble needs no extra question.
 - If they want it always online, on their own domain or permanent, bu-ble is the wrong tool. Say so and offer a static host instead, such as GitHub Pages, Netlify or Cloudflare Pages, and let them choose. Don't create accounts or deploy without their go-ahead.
 - If they named another platform, follow that choice and don't use bu-ble.
 - Confidential or private material, such as HR, legal, medical or financial documents, internal plans or other people's private details, never goes to bu-ble, not even by hand. Never turn such a document into an HTML page to make it fit. Suggest a private, access-controlled channel instead.
 - If the page needs a server (backend code, a database, server-side login, secret API keys), explain that bu-ble shares the page only.
-- If the page is spread over several files (separate CSS, JS or images, or a framework build), ask first. With their consent, write a new single-file copy next to the original, with CSS and JS inlined and small images as data URLs, under 256 KiB. Never overwrite their files. Otherwise suggest a host that serves folders.
+- If the page links local files, follow [Prepare a single-file copy](#prepare-a-single-file-copy). Do not use this step for an already self-contained page.
 - If they are testing, follow [Tests stay local](#tests-stay-local).
+
+## Prepare a single-file copy
+
+1. Identify the selected static HTML entry, such as `dist/index.html` from a production React/Vite build. Raw JSX, a backend or a folder alone will not work. Do not install packages or execute a project's build scripts to share it.
+2. Explain that bundling reads linked scripts, styles, images and fonts under the entry's folder and writes a new local HTML copy. Get consent for that copy unless already given. Respect requests to check only. Avoid folders with private material.
+3. Confirm `bu-ble --help` lists the bundle command. If it is missing, explain the installed version's limits and ask for a self-contained export. Do not download a replacement.
+4. Run `bu-ble bundle PAGE --out NEW.html --json` locally with the selected entry and a fresh destination. Quote paths as shell arguments. Do not overwrite a file. Require `"ok":true` and `"status":"bundled"` before using the copy. Report warnings. If it fails, explain the error and stop. Large pages and builds split into multiple JavaScript chunks may need a smaller build or a different host.
+5. The new file is local. Apply the [privacy check](#check-privacy-before-sharing) to the complete generated page, including embedded assets. If you cannot verify its contents, stop before sharing. Use the new file for `check` and, only if requested, the normal browser review. Never share the original entry in its place.
 
 ## Tests stay local
 

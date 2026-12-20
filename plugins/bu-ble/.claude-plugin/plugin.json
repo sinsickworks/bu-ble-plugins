@@ -1,7 +1,7 @@
 {
   "name": "bu-ble",
   "displayName": "bu-ble",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Share one self-contained HTML page as a live bu-ble.com link that you approve in your own browser. Uses the bu-ble CLI on your PATH.",
   "author": {
     "name": "bu-ble",

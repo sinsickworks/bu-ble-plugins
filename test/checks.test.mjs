@@ -201,7 +201,12 @@ describe('manifests', () => {
         has(problems, /supportURL must be an absolute HTTPS URL/);
     });
     test('shared fields must agree', () => {
-        has(checkManifests(fixture((root) => edit(root, '.codex-plugin/plugin.json', (text) => text.replace('"0.1.0"', '"0.2.0"')))), /"version" differs/);
+        const root = fixture((dir) => edit(dir, '.codex-plugin/plugin.json', (text) => {
+            const manifest = JSON.parse(text);
+            manifest.version += '-mismatch';
+            return JSON.stringify(manifest);
+        }));
+        has(checkManifests(root), /"version" differs/);
     });
     test('hooks, servers and stray manifests are refused', () => {
         const root = fixture((dir) => {

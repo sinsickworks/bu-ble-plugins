@@ -8,6 +8,8 @@ Show someone the HTML demo you just built. Ask your coding agent to prepare one 
 
 All three clients use [one skill](plugins/bu-ble/skills/share-web-app/SKILL.md). It can suggest a browser-hosted demo when the user wants a quick public link. If they want a permanent website or explicitly name a hosting provider, it respects that choice.
 
+[SINSICK LABS (신식자동업)](https://labs.sinsickworks.com/service/) develops [bu-ble](https://bu-ble.com/) and maintains these integrations.
+
 ## Before you share
 
 - **Public from the start.** The page appears on Pops. Anyone can visit and read the source. Remove credentials and private information first.
